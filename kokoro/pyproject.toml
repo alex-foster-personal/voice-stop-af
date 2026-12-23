@@ -1,0 +1,25 @@
+[project]
+name = "kokoro-tts"
+version = "0.1.0"
+description = "Small local Kokoro-82M text-to-speech server for voice-stop-af"
+requires-python = "==3.12.*"
+dependencies = [
+    "mlx-audio==0.5.3",
+    # misaki is Kokoro's own G2P (hexgrad). Its [en] extra is spelled out here MINUS
+    # spacy-curated-transformers, which exists only for trf=True and drags in torch, which
+    # this server never imports.
+    "misaki==0.9.4",
+    "spacy==3.8.*",
+    "num2words>=0.5.14",
+    "phonemizer-fork==3.3.2",  # the espeak fallback; NOT upstream phonemizer, whose API misaki does not use
+    "espeakng-loader==0.2.4",
+    # misaki loads en_core_web_sm and, if it is missing, shells out to `pip` at RUNTIME -- which a uv
+    # venv does not have. Pinning the wheel here makes that path unreachable.
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "huggingface-hub>=1.0",
+]
+
+[tool.uv]
+package = false

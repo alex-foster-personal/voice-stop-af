@@ -1,0 +1,28 @@
+voice-stop-af
+Copyright 2026 Alex Foster
+
+This repository contains no model weights, voice files or audio samples, and no
+third-party source code. The optional Kokoro server downloads the items below to
+your machine, each under its own licence.
+
+Model and voices (downloaded by kokoro/download_model.py)
+  Kokoro-82M by hexgrad, Apache-2.0
+    https://huggingface.co/hexgrad/Kokoro-82M
+  MLX conversion used here, mlx-community/Kokoro-82M-bf16, Apache-2.0
+    https://huggingface.co/mlx-community/Kokoro-82M-bf16
+
+Python packages (installed by uv from kokoro/uv.lock; main ones)
+  mlx-audio          MIT, Copyright (c) 2024 Prince Canuma
+  misaki             Apache-2.0
+  spaCy              MIT
+  en_core_web_sm     MIT
+  FastAPI            MIT
+  Uvicorn            BSD-3-Clause
+  huggingface_hub    Apache-2.0
+  num2words          LGPL
+  phonemizer-fork    GPL-3.0-or-later
+  espeakng-loader    ships no licence file; it bundles the eSpeak NG library,
+                     which is GPL-3.0-or-later
+
+Because the server loads GPL libraries, check those terms before you
+redistribute an installed copy of its environment.

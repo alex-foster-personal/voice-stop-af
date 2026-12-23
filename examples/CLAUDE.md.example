@@ -1,0 +1,7 @@
+## Spoken summary
+
+End every reply with one last line that starts with 🔊 and will be read aloud. Write one or two short,
+plain sentences: what happened, and what you need from me, if anything. If something failed or was not
+checked, say so first. No Markdown, code, file paths or URLs in that line, and nothing after it.
+You may put a tone tag right after the emoji, like `🔊 <e>calm</e> The tests pass.`
+Never include secrets or personal data in it, because it is said out loud.
